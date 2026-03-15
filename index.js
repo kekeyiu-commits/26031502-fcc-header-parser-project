@@ -20,8 +20,21 @@ app.get('/', function (req, res) {
 });
 
 // your first API endpoint...
-app.get('/api/hello', function (req, res) {
-  res.json({ greeting: 'hello API' });
+app.get('/api/whoami', function (req, res) {
+  const ipaddress = req.ip
+
+  // 下面被 comment out 的两个写法, 第一个是GPT刚开始写给我的, 第二个是我问了GPT为什么要加上or及其后面的东西, GPT给出的所谓的fcc官方推荐的写法, 不过, 即使我提供的是这写内容之前的那个写法, fcc测试还是放过了
+  // const ipaddress = req.ip || req.connection.remoteAddress;
+  // const ipaddress = req.headers['x-forwarded-for'] || req.socket.remoteAddress;
+
+  const language = req.headers['accept-language']
+  const software = req.headers['user-agent']
+
+  res.json({
+    ipaddress: ipaddress,
+    language: language,
+    software: software
+  });
 });
 
 // listen for requests :)
